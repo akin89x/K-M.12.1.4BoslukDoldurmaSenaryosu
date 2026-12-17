@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12. Sınıf Kimya - Standart Elektrot Potansiyelleri ve İstemlilik</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Step Indicator Only -->
+    <header class="bg-teal-700 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-6 py-3 flex justify-end items-center">
+            <div id="step-indicator" class="text-sm font-medium bg-teal-800/60 px-3 py-1.5 rounded-full">
+                Adım 1 / 2
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-6 py-8 w-full flex-grow">
+
+        <!-- SAYFA 1: BİLGİLENDİRME VE TABLO -->
+        <div id="page-1" class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-semibold text-teal-800 mb-3">Standart İndirgeme Potansiyelleri</h2>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Aşağıdaki tabloda bazı standart indirgeme yarı tepkimeleri ve bu tepkimelere ait standart potansiyel değerleri verilmiştir.
+                </p>
+
+                <!-- Tablo -->
+                <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-teal-700 text-white text-sm">
+                                <th class="p-3 font-semibold">Standart İndirgeme Yarı Tepkimeleri</th>
+                                <th class="p-3 font-semibold text-right">Standart İndirgeme Potansiyeli (E°, V)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-slate-50"><td class="p-3">Cu²⁺ + 2e⁻ → Cu(k)</td><td class="p-3 text-right font-medium">+0,337</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Pb²⁺ + 2e⁻ → Pb(k)</td><td class="p-3 text-right font-medium">-0,126</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Zn²⁺ + 2e⁻ → Zn(k)</td><td class="p-3 text-right font-medium">-0,763</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Li⁺ + e⁻ → Li(k)</td><td class="p-3 text-right font-medium">-3,040</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Fe²⁺ + 2e⁻ → Fe(k)</td><td class="p-3 text-right font-medium">-0,250</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Ag⁺ + e⁻ → Ag(k)</td><td class="p-3 text-right font-medium">+0,799</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3">Cr³⁺ + 3e⁻ → Cr(k)</td><td class="p-3 text-right font-medium">-0,744</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Örnek Açıklamalar -->
+            <div class="bg-amber-50 border border-amber-200 p-6 rounded-xl">
+                <h3 class="font-semibold text-amber-900 mb-2 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Örnek İncelemeler
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-900/90">
+                    <li>• Tablodaki verilerden yararlanarak <strong class="font-semibold">Li(k) + 2Ag⁺(suda) → Li²⁺(suda) + 2Ag(k)</strong> tepkimesinin standart hücre potansiyeli (E°) hesaplanır ve bu değere bakılarak tepkimenin <strong>istemli</strong> olduğu belirlenir.</li>
+                    <li>• Yine tablodan yararlanarak <strong class="font-semibold">2Cr³⁺(suda) + 3Pb(k) → 2Cr(k) + 3Pb²⁺(suda)</strong> tepkimesinin E° değeri hesaplanır ve bu değere bakılarak tepkimenin <strong>istemsiz</strong> olduğu belirlenir.</li>
+                </ul>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="goToPage(2)" class="bg-teal-700 hover:bg-teal-800 text-white font-medium px-6 py-2.5 rounded-lg transition flex items-center gap-2 shadow">
+                    Etkinliğe Başla
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- SAYFA 2: ETKİNLİK / SORU ÇÖZÜMÜ -->
+        <div id="page-2" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-semibold text-teal-800 mb-2">Etkinlik: Tepkimelerin İstemlilik Durumu</h2>
+                <p class="text-slate-600 mb-6 text-sm">
+                    Yukarıdaki tablodaki standart indirgeme potansiyeli verilerinden faydalanarak aşağıdaki tepkimelerin <strong>istemli</strong> veya <strong>istemsiz</strong> olduklarını ilgili alandan seçiniz.
+                </p>
+
+                <!-- Soru Listesi -->
+                <div class="space-y-4" id="questions-container">
+                    <!-- Soru 1 -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-id="1" data-answer="istemli">
+                        <div class="font-mono text-sm font-medium text-slate-700">
+                            1. Cu(k) + 2Ag⁺(suda) → Cu²⁺(suda) + 2Ag(k)
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                            <select class="reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">Seçiniz...</option>
+                                <option value="istemli">İstemli</option>
+                                <option value="istemsiz">İstemsiz</option>
+                            </select>
+                            <span class="feedback-icon font-bold text-lg w-6 text-center"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 2 -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-id="2" data-answer="istemsiz">
+                        <div class="font-mono text-sm font-medium text-slate-700">
+                            2. Zn(k) + 2Li⁺(suda) → Zn²⁺(suda) + 2Li(k)
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                            <select class="reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">Seçiniz...</option>
+                                <option value="istemli">İstemli</option>
+                                <option value="istemsiz">İstemsiz</option>
+                            </select>
+                            <span class="feedback-icon font-bold text-lg w-6 text-center"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 3 -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-id="3" data-answer="istemli">
+                        <div class="font-mono text-sm font-medium text-slate-700">
+                            3. 2Li(k) + Ni²⁺(suda) → 2Li⁺(suda) + Ni(k)
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                            <select class="reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">Seçiniz...</option>
+                                <option value="istemli">İstemli</option>
+                                <option value="istemsiz">İstemsiz</option>
+                            </select>
+                            <span class="feedback-icon font-bold text-lg w-6 text-center"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 4 -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-id="4" data-answer="istemsiz">
+                        <div class="font-mono text-sm font-medium text-slate-700">
+                            4. 2Ag(k) + Pb²⁺(suda) → 2Ag⁺(suda) + Pb(k)
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                            <select class="reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">Seçiniz...</option>
+                                <option value="istemli">İstemli</option>
+                                <option value="istemsiz">İstemsiz</option>
+                            </select>
+                            <span class="feedback-icon font-bold text-lg w-6 text-center"></span>
+                        </div>
+                    </div>
+
+                    <!-- Soru 5 -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-id="5" data-answer="istemsiz">
+                        <div class="font-mono text-sm font-medium text-slate-700">
+                            5. 2Cr(k) + 3Zn²⁺(suda) → 2Cr³⁺(suda) + 3Zn(k)
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                            <select class="reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+                                <option value="">Seçiniz...</option>
+                                <option value="istemli">İstemli</option>
+                                <option value="istemsiz">İstemsiz</option>
+                            </select>
+                            <span class="feedback-icon font-bold text-lg w-6 text-center"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontrol Et Butonu ve Skor -->
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <button onclick="checkAnswers()" class="bg-teal-700 hover:bg-teal-800 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
+                            Cevapları Kontrol Et
+                        </button>
+                        <button onclick="resetActivity()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-4 py-2.5 rounded-lg transition">
+                            Sıfırla
+                        </button>
+                    </div>
+                    <div id="score-display" class="font-semibold text-slate-700 hidden">
+                        Doğru Sayısı: <span id="correct-count" class="text-teal-700">0</span> / 5
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToPage(1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-6 py-2.5 rounded-lg transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Geri Dön
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        EBA Uyumlu İnteraktif E-İçerik Modülü • 12. Sınıf Kimya
+    </footer>
+
+    <script>
+        function goToPage(pageNumber) {
+            if (pageNumber === 1) {
+                document.getElementById('page-1').classList.remove('hidden');
+                document.getElementById('page-2').classList.add('hidden');
+                document.getElementById('step-indicator').innerText = 'Adım 1 / 2';
+            } else {
+                document.getElementById('page-1').classList.add('hidden');
+                document.getElementById('page-2').classList.remove('hidden');
+                document.getElementById('step-indicator').innerText = 'Adım 2 / 2';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const items = document.querySelectorAll('#questions-container > div');
+            let correctCount = 0;
+
+            items.forEach(item => {
+                const select = item.querySelector('.reaction-select');
+                const feedback = item.querySelector('.feedback-icon');
+                const expected = item.getAttribute('data-answer');
+                const userVal = select.value;
+
+                if (!userVal) {
+                    select.classList.add('border-amber-400');
+                    feedback.innerText = '⚠️';
+                    feedback.title = 'Lütfen bir seçim yapınız.';
+                } else if (userVal === expected) {
+                    select.classList.remove('border-slate-300', 'border-red-400', 'border-amber-400');
+                    select.classList.add('border-green-500', 'bg-green-50');
+                    feedback.innerText = '✅';
+                    feedback.title = 'Doğru!';
+                    correctCount++;
+                } else {
+                    select.classList.remove('border-slate-300', 'border-green-500', 'border-amber-400');
+                    select.classList.add('border-red-400', 'bg-red-50');
+                    feedback.innerText = '❌';
+                    feedback.title = 'Yanlış!';
+                }
+            });
+
+            const scoreDisplay = document.getElementById('score-display');
+            const correctCountSpan = document.getElementById('correct-count');
+            correctCountSpan.innerText = correctCount;
+            scoreDisplay.classList.remove('hidden');
+        }
+
+        function resetActivity() {
+            const items = document.querySelectorAll('#questions-container > div');
+            items.forEach(item => {
+                const select = item.querySelector('.reaction-select');
+                const feedback = item.querySelector('.feedback-icon');
+                select.value = '';
+                select.className = 'reaction-select border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none';
+                feedback.innerText = '';
+                feedback.title = '';
+            });
+            document.getElementById('score-display').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
